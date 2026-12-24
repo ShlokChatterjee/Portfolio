@@ -1,29 +1,43 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 export default function Contact() {
   const [isSent, setIsSent] = useState(false);
 
+  // Track pending timers so they are cleared if the component unmounts
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
+    // Capture the form now: React clears e.currentTarget once the handler returns,
+    // so reading it inside the timeout below would always be null.
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const message = String(formData.get("message") ?? "");
 
     setIsSent(true);
 
-    const mailto = `mailto:shlokchatterjee33@gmail.com?subject=Portfolio Inquiry from ${name}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    const mailto = `mailto:shlokchatterjee33@gmail.com?subject=${subject}&body=${body}`;
 
     // Slight delay to show success state before opening email client
-    setTimeout(() => {
-      window.location.href = mailto;
-      e.currentTarget?.reset();
-      setTimeout(() => setIsSent(false), 4000);
-    }, 600);
+    timersRef.current.push(
+      setTimeout(() => {
+        window.location.href = mailto;
+        form.reset();
+        timersRef.current.push(setTimeout(() => setIsSent(false), 4000));
+      }, 600)
+    );
   };
 
   const containerVariants: Variants = {
@@ -44,7 +58,7 @@ export default function Contact() {
 
   return (
     <>
-      <section className="relative w-full min-h-screen flex flex-col md:flex-row bg-[#121212] text-white z-30">
+      <section id="contact" className="relative w-full min-h-screen flex flex-col md:flex-row bg-[#121212] text-white z-30">
 
         {/* Left Panel: Contact Form */}
         <div className="flex-1 flex flex-col justify-center py-20 px-6 md:py-20 md:pl-20 md:pr-16 lg:pr-24">
@@ -130,9 +144,10 @@ export default function Contact() {
         <div className="flex-1 relative min-h-[50vh] md:min-h-screen bg-[#121212] md:rounded-l-[24px] overflow-hidden">
           {/* Background Image */}
           <Image
-            src="/contact-portrait.png"
+            src="/contact-portrait.webp"
             alt="Portrait"
             fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="absolute inset-0 object-cover object-[center_top]"
           />
 

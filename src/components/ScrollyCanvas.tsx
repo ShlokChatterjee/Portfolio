@@ -6,16 +6,35 @@ import Overlay from "./Overlay";
 import Header from "./Header";
 
 const FRAME_COUNT = 160;
+// How many frame requests may be in flight at once. Keeps the network free
+// for fonts / page assets instead of firing 159 requests simultaneously.
+const LOAD_CONCURRENCY = 8;
 
 const currentFrame = (index: number) =>
   `/sequence-webp/ezgif-frame-${index.toString().padStart(3, "0")}.webp`;
+
+const clampIndex = (value: number) =>
+  Math.min(Math.max(Math.floor(value) - 1, 0), FRAME_COUNT - 1);
+
+function loadFrame(index: number): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = currentFrame(index);
+    // decode() ensures the bitmap is ready so the first draw doesn't stall the main thread
+    img
+      .decode()
+      .then(() => resolve(img))
+      .catch(() => (img.complete && img.naturalWidth ? resolve(img) : reject()));
+  });
+}
 
 export default function ScrollyCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Images array — slots filled progressively as frames load
-  const imagesRef = useRef<HTMLImageElement[]>(new Array(FRAME_COUNT).fill(null));
+  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(FRAME_COUNT).fill(null));
   const [isFirstFrameReady, setIsFirstFrameReady] = useState(false);
 
   // Scroll logic
@@ -29,25 +48,40 @@ export default function ScrollyCanvas() {
 
   // ── Progressive image loader ──────────────────────────────────────────────
   useEffect(() => {
+    let cancelled = false;
     const images = imagesRef.current;
 
-    // Load frame 1 first → show hero immediately
-    const first = new Image();
-    first.src = currentFrame(1);
-    first.onload = () => {
-      images[0] = first;
-      setIsFirstFrameReady(true); // hero visible now
-
-      // Load frames 2-160 in the background
-      for (let i = 2; i <= FRAME_COUNT; i++) {
-        const img = new Image();
-        img.src = currentFrame(i);
-        img.onload = () => {
-          images[i - 1] = img;
-        };
-      }
+    const loadRest = async () => {
+      let next = 2;
+      const worker = async () => {
+        while (!cancelled && next <= FRAME_COUNT) {
+          const i = next++;
+          try {
+            const img = await loadFrame(i);
+            if (!cancelled) images[i - 1] = img;
+          } catch {
+            /* skip a failed frame; the renderer falls back to the nearest loaded one */
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: LOAD_CONCURRENCY }, worker));
     };
-    images[0] = first;
+
+    // Load frame 1 first → show hero immediately, then stream the rest
+    loadFrame(1)
+      .then((first) => {
+        if (cancelled) return;
+        images[0] = first;
+        setIsFirstFrameReady(true);
+        loadRest();
+      })
+      .catch(() => {
+        if (!cancelled) setIsFirstFrameReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // ── Canvas rendering ──────────────────────────────────────────────────────
@@ -56,52 +90,62 @@ export default function ScrollyCanvas() {
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    const drawImage = (img: HTMLImageElement) => {
+    const images = imagesRef.current;
+    let lastDrawn: HTMLImageElement | null = null;
+    let rafId = 0;
+
+    // Resizing a canvas resets its context, so only do it when the viewport changes
+    const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      lastDrawn = null; // force a redraw at the new size
+    };
 
-      const hRatio = canvas.width / img.width;
-      const vRatio = canvas.height / img.height;
-      const ratio = Math.max(hRatio, vRatio);
+    const findImage = (idx: number) => {
+      // Walk back to nearest loaded frame if this one isn't ready yet
+      for (let k = idx; k >= 0; k--) {
+        if (images[k]) return images[k];
+      }
+      return null;
+    };
 
+    const draw = () => {
+      rafId = 0;
+      const img = findImage(clampIndex(frameIndex.get()));
+      if (!img || img === lastDrawn) return; // nothing new to paint
+      lastDrawn = img;
+
+      const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
       const cx = (canvas.width - img.width * ratio) / 2;
       const cy = (canvas.height - img.height * ratio) / 2;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#121212";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, img.width, img.height, cx, cy, img.width * ratio, img.height * ratio);
     };
 
-    // Draw first frame immediately
-    const images = imagesRef.current;
-    if (images[0]) drawImage(images[0]);
+    // Coalesce many scroll events into at most one draw per animation frame
+    const scheduleDraw = () => {
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    };
 
-    // Resize handler
+    resizeCanvas();
+    draw();
+
     const handleResize = () => {
-      const idx = Math.min(Math.max(Math.floor(frameIndex.get()) - 1, 0), FRAME_COUNT - 1);
-      const img = images[idx] || images[0];
-      if (img) drawImage(img);
+      resizeCanvas();
+      scheduleDraw();
     };
     window.addEventListener("resize", handleResize);
-
-    // Scroll-driven frame updates
-    const unsubscribe = frameIndex.on("change", (latestIndex) => {
-      const idx = Math.min(Math.max(Math.floor(latestIndex) - 1, 0), FRAME_COUNT - 1);
-      // Walk back to nearest loaded frame if this one isn't ready yet
-      let img = images[idx];
-      if (!img) {
-        for (let k = idx - 1; k >= 0; k--) {
-          if (images[k]) { img = images[k]; break; }
-        }
-      }
-      if (img) requestAnimationFrame(() => drawImage(img));
-    });
+    const unsubscribe = frameIndex.on("change", scheduleDraw);
 
     return () => {
       window.removeEventListener("resize", handleResize);
       unsubscribe();
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [isFirstFrameReady, frameIndex]);
 
@@ -121,6 +165,8 @@ export default function ScrollyCanvas() {
 
         <canvas
           ref={canvasRef}
+          aria-label="Animated hero sequence"
+          role="img"
           className="absolute inset-0 w-full h-full object-cover z-0 block"
         />
 

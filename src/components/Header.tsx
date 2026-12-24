@@ -6,8 +6,8 @@ import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const links = [
-  { icon: FaGithub, href: "https://github.com/ShlokChatterjee" },
-  { icon: FaLinkedin, href: "https://www.linkedin.com/in/shlok-chatterjee-974111345" },
+  { icon: FaGithub, label: "GitHub", href: "https://github.com/ShlokChatterjee" },
+  { icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/shlok-chatterjee-974111345" },
 ];
 
 export default function Header() {
@@ -16,14 +16,14 @@ export default function Header() {
       {/* Nav Container without white background */}
       <div className="flex gap-4">
         {links.map((link, index) => (
-          <NavItem key={index} Icon={link.icon} href={link.href} />
+          <NavItem key={index} Icon={link.icon} href={link.href} label={link.label} />
         ))}
       </div>
     </div>
   );
 }
 
-function NavItem({ Icon, href }: { Icon: any; href: string }) {
+function NavItem({ Icon, href, label }: { Icon: React.ElementType; href: string; label: string }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -31,6 +31,7 @@ function NavItem({ Icon, href }: { Icon: any; href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={label}
       className="relative overflow-hidden rounded-full bg-[#0a0a0a] w-[60px] h-[60px] flex items-center justify-center cursor-pointer shadow-[0_0_20px_rgba(0,0,0,0.5)] border border-white/5 hover:border-white/20 transition-colors"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

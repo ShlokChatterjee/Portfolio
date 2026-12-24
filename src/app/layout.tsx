@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Shlok Chatterjee | Portfolio",
-  description: "Senior Creative Developer bridging design and engineering.",
+  description: "Math + CS student building at the intersection of machine learning and web development.",
 };
 
 export default function RootLayout({
