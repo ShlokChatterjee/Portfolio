@@ -7,8 +7,8 @@ const menuItems = [
   { label: 'HOME', link: '#' },
   { label: 'ABOUT ME', link: '#about' },
   { label: 'PROJECTS', link: '#projects' },
-  { label: 'CERTIFICATION', link: '#certifications' },
-  { label: 'LEADERSHIP', link: '#leadership' }
+  { label: 'LEADERSHIP', link: '#leadership' },
+  { label: 'CERTIFICATION', link: '#certifications' }
 ];
 
 export default function Navigation() {
