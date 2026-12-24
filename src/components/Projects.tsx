@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import ScrollStack, { ScrollStackItem } from "./ScrollStack";
 
 type Project = {
   id: number;
@@ -10,6 +11,8 @@ type Project = {
   description: string;
   year: string;
   link: string;
+  /** Accent colour for the project's card. */
+  accent: string;
 };
 
 const works: Project[] = [
@@ -20,6 +23,7 @@ const works: Project[] = [
     description: "A commission-based marketplace connecting PEI farms and community gardens with Charlottetown buyers for surplus and imperfect produce, using dynamic pricing to clear inventory before spoilage. Validated the model through customer discovery calls with farmers and buyers, and built the pitch deck and revenue model.",
     year: "2026",
     link: "",
+    accent: "#7ddc8a",
   },
   {
     id: 2,
@@ -28,6 +32,7 @@ const works: Project[] = [
     description: "An AI agent that aggregates UPEI Moodle coursework and Outlook email into scheduled daily and weekly briefings, and answers natural-language questions about upcoming work.",
     year: "",
     link: "",
+    accent: "#7aa8ff",
   },
   {
     id: 3,
@@ -36,6 +41,7 @@ const works: Project[] = [
     description: "A computer vision pipeline that geolocates ~1950s oblique aerial photographs of PEI by matching them against modern 2 m-resolution reference imagery. Owned reference data preparation and the retrieval stage for a four-person team.",
     year: "",
     link: "",
+    accent: "#e8b86b",
   },
   {
     id: 4,
@@ -44,6 +50,7 @@ const works: Project[] = [
     description: "A pole-mounted detection node combining radar, thermal and IR cameras to detect large wildlife near highways and alert drivers inside a geofenced zone. Built at an AVC hackathon and advanced to SparkTank.",
     year: "",
     link: "",
+    accent: "#ff8a65",
   },
   {
     id: 5,
@@ -52,6 +59,7 @@ const works: Project[] = [
     description: "A story-driven isometric 3D adventure following two separated siblings, built around a branching choice system where decisions accumulate into character traits that decide which narrative paths stay open. Produced the full pitch covering story, core mechanic and art direction.",
     year: "",
     link: "",
+    accent: "#c792ea",
   },
   {
     id: 6,
@@ -60,6 +68,7 @@ const works: Project[] = [
     description: "A personal portfolio website highlighting my skills and projects with Next.js, TypeScript, Tailwind CSS and Framer Motion.",
     year: "2026",
     link: "",
+    accent: "#5ee0d0",
   }
 ];
 
@@ -72,7 +81,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8 h-full"
+          className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 h-full"
         >
           <h2 className="text-5xl md:text-8xl font-medium tracking-tighter text-white">
             Selected <br className="hidden md:block" /> Projects
@@ -83,51 +92,63 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {works.map((project, i) => {
-            // Only render a real link when the project has a destination;
-            // otherwise the card is a non-navigating block (same visuals).
+        {/* Cards pin and stack on top of each other as the page scrolls. */}
+        <ScrollStack
+          useWindowScroll
+          smoothScroll={false}
+          stackPosition="18%"
+          itemDistance={100}
+          itemStackDistance={24}
+          itemScale={0.04}
+          baseScale={0.85}
+          dimAmount={0.2}
+          holdDistance={200}
+        >
+          {works.map((project) => {
             const hasLink = project.link.trim() !== "";
-            const isExternal = /^https?:\/\//.test(project.link);
-            const Card = hasLink ? motion.a : motion.div;
-            const linkProps = hasLink
-              ? {
-                  href: project.link,
-                  ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-                }
-              : {};
             return (
-            <Card
-              {...linkProps}
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl p-8 md:p-10 min-h-[400px] md:min-h-[500px] border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 backdrop-blur-xl"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <ScrollStackItem
+                key={project.id}
+                itemClassName="flex flex-col justify-between overflow-hidden !p-8 md:!p-12 min-h-[22rem] md:min-h-[26rem]"
+              >
+                {/* Accent glow in the corner */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-32 -right-32 w-80 h-80 rounded-full blur-3xl opacity-25"
+                  style={{ background: project.accent }}
+                />
 
-              <div className="flex justify-between items-start z-10">
-                <span className="text-sm font-mono tracking-widest uppercase text-white/50">{project.category}</span>
-                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 group-hover:bg-white text-white group-hover:text-black transition-all duration-300 transform group-hover:scale-110">
-                  <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <div className="relative flex justify-between items-start gap-6">
+                  <span className="text-xs md:text-sm font-mono tracking-widest uppercase text-white/50">{project.category}</span>
+                  <span className="shrink-0 font-mono text-2xl md:text-3xl" style={{ color: project.accent }}>
+                    {String(project.id).padStart(2, "0")}
+                  </span>
                 </div>
-              </div>
 
-              <div className="z-10 mt-auto pt-10">
-                <p className="text-white/40 font-mono text-sm mb-4">{project.year}</p>
-                <h3 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-500 transition-all duration-500">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 font-light text-lg max-w-md group-hover:text-white/80 transition-colors duration-500">
-                  {project.description}
-                </p>
-              </div>
-            </Card>
+                <div className="relative mt-auto pt-10">
+                  {project.year && <p className="text-white/40 font-mono text-sm mb-3">{project.year}</p>}
+                  <div className="flex items-end justify-between gap-6">
+                    <div>
+                      <h3 className="text-3xl md:text-5xl font-semibold text-white tracking-tight mb-4">{project.title}</h3>
+                      <p className="text-gray-400 font-light text-base md:text-lg max-w-3xl leading-relaxed">{project.description}</p>
+                    </div>
+                    {hasLink && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title}`}
+                        className="shrink-0 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 hover:bg-white text-white hover:text-black transition-colors duration-300"
+                      >
+                        <ArrowUpRight className="w-5 h-5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </ScrollStackItem>
             );
           })}
-        </div>
+        </ScrollStack>
       </div>
     </section>
   );
