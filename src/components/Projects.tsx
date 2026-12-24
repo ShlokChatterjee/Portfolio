@@ -15,34 +15,50 @@ type Project = {
 const works: Project[] = [
   {
     id: 1,
-    title: "Portfolio Website",
-    category: "Web Application • Design",
-    description: "A personal portfolio websites highlighting my skills and projects with Next.js, Typescript, Tailwind CSS and Framer Motion.",
+    title: "ReHarvest",
+    category: "Startup • Marketplace • 1st Place PitchBattle",
+    description: "A commission-based marketplace connecting PEI farms and community gardens with Charlottetown buyers for surplus and imperfect produce, using dynamic pricing to clear inventory before spoilage. Validated the model through customer discovery calls with farmers and buyers, and built the pitch deck and revenue model.",
     year: "2026",
     link: "",
   },
   {
     id: 2,
-    title: "Energy Optimizing System",
-    category: "Web Application • IoT • React • Python",
-    description: "A Hackathon build web application that optimizes energy consumption in buildings and houses using ESP32. I plan to use machine learning(once I learn it) to identify patterns of spikes in power usage to identify individual appliances and further improve the system.",
-    year: "2026",
+    title: "PingMe",
+    category: "AI Agent • Automation",
+    description: "An AI agent that aggregates UPEI Moodle coursework and Outlook email into scheduled daily and weekly briefings, and answers natural-language questions about upcoming work.",
+    year: "",
     link: "",
   },
   {
     id: 3,
-    title: "Chrome Extention",
-    category: "Javascript • Google Extention",
-    description: "A chrome extention that blocks distracting websites and pop memes to make you laugh during focus mode.",
-    year: "2026",
+    title: "Historic Aerial Photo Localization",
+    category: "Computer Vision • Research • MCS 3950",
+    description: "A computer vision pipeline that geolocates ~1950s oblique aerial photographs of PEI by matching them against modern 2 m-resolution reference imagery. Owned reference data preparation and the retrieval stage for a four-person team.",
+    year: "",
     link: "",
   },
   {
     id: 4,
-    title: "More Coming Soon...",
-    category: "",
-    description: "",
+    title: "Highway Watch",
+    category: "Hardware • Sensors • AVC Hackathon",
+    description: "A pole-mounted detection node combining radar, thermal and IR cameras to detect large wildlife near highways and alert drivers inside a geofenced zone. Built at an AVC hackathon and advanced to SparkTank.",
     year: "",
+    link: "",
+  },
+  {
+    id: 5,
+    title: "The Road Not Taken",
+    category: "Game Design • Pitch • CS 3110",
+    description: "A story-driven isometric 3D adventure following two separated siblings, built around a branching choice system where decisions accumulate into character traits that decide which narrative paths stay open. Produced the full pitch covering story, core mechanic and art direction.",
+    year: "",
+    link: "",
+  },
+  {
+    id: 6,
+    title: "Portfolio Website",
+    category: "Web Application • Design",
+    description: "A personal portfolio website highlighting my skills and projects with Next.js, TypeScript, Tailwind CSS and Framer Motion.",
+    year: "2026",
     link: "",
   }
 ];
@@ -88,7 +104,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl p-8 md:p-10 h-[400px] md:h-[500px] border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 backdrop-blur-xl"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl p-8 md:p-10 min-h-[400px] md:min-h-[500px] border border-white/[0.05] bg-white/[0.02] hover:bg-white/[0.04] transition-colors duration-500 backdrop-blur-xl"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
@@ -99,7 +115,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="z-10 mt-auto">
+              <div className="z-10 mt-auto pt-10">
                 <p className="text-white/40 font-mono text-sm mb-4">{project.year}</p>
                 <h3 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-500 transition-all duration-500">
                   {project.title}
