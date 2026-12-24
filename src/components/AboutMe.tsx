@@ -1,5 +1,3 @@
-"use client";
-
 import ScrollRevealText from "./ScrollRevealText";
 
 export default function AboutMe() {

@@ -2,7 +2,7 @@
 // https://x.com/dominikkoch
 
 import { useMemo, useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, animate } from 'motion/react';
+import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
 import './orbitimagestyle.css';
 
 function generateEllipsePath(cx, cy, rx, ry) {
@@ -169,17 +169,30 @@ export default function OrbitImages({
     }, [responsive, baseWidth]);
 
     const progress = useMotionValue(0);
+    // Only run the infinite orbit loop while the component is on screen
+    const isInView = useInView(containerRef, { margin: '100px' });
 
     useEffect(() => {
-        if (paused) return;
-        const controls = animate(progress, direction === 'reverse' ? -100 : 100, {
-            duration,
+        if (paused || !isInView) return;
+        // Resume from the current position instead of restarting the loop
+        const start = progress.get();
+        const delta = direction === 'reverse' ? -100 : 100;
+        const remaining = Math.abs((start % 100) / 100);
+        let controls = animate(progress, (Math.trunc(start / 100) * 100) + delta, {
+            duration: duration * (1 - remaining),
             ease: easing,
-            repeat: Infinity,
-            repeatType: 'loop',
+            onComplete: () => {
+                progress.set(0);
+                controls = animate(progress, delta, {
+                    duration,
+                    ease: easing,
+                    repeat: Infinity,
+                    repeatType: 'loop',
+                });
+            },
         });
         return () => controls.stop();
-    }, [progress, duration, easing, direction, paused]);
+    }, [progress, duration, easing, direction, paused, isInView]);
 
     const containerWidth = responsive ? '100%' : (typeof width === 'number' ? width : '100%');
     const containerHeight = responsive ? 'auto' : (typeof height === 'number' ? height : (typeof width === 'number' ? width : 'auto'));
@@ -212,9 +225,9 @@ export default function OrbitImages({
                 height: containerHeight,
                 aspectRatio: responsive ? '1 / 1' : undefined,
             }}
-            aria-hidden="true"
         >
             <div
+                aria-hidden="true"
                 className={responsive ? 'orbit-scaling-container orbit-scaling-container--responsive' : 'orbit-scaling-container'}
                 style={{
                     width: responsive ? baseWidth : '100%',

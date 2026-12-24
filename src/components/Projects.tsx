@@ -27,7 +27,7 @@ const works: Project[] = [
     category: "Web Application • IoT • React • Python",
     description: "A Hackathon build web application that optimizes energy consumption in buildings and houses using ESP32. I plan to use machine learning(once I learn it) to identify patterns of spikes in power usage to identify individual appliances and further improve the system.",
     year: "2026",
-    link: "#",
+    link: "",
   },
   {
     id: 3,
@@ -35,15 +35,15 @@ const works: Project[] = [
     category: "Javascript • Google Extention",
     description: "A chrome extention that blocks distracting websites and pop memes to make you laugh during focus mode.",
     year: "2026",
-    link: "#",
+    link: "",
   },
   {
-    id: 3,
+    id: 4,
     title: "More Coming Soon...",
     category: "",
     description: "",
     year: "",
-    link: "#",
+    link: "",
   }
 ];
 
@@ -68,9 +68,21 @@ export default function Projects() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {works.map((project, i) => (
-            <motion.a
-              href={project.link}
+          {works.map((project, i) => {
+            // Only render a real link when the project has a destination;
+            // otherwise the card is a non-navigating block (same visuals).
+            const hasLink = project.link.trim() !== "";
+            const isExternal = /^https?:\/\//.test(project.link);
+            const Card = hasLink ? motion.a : motion.div;
+            const linkProps = hasLink
+              ? {
+                  href: project.link,
+                  ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+                }
+              : {};
+            return (
+            <Card
+              {...linkProps}
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -96,8 +108,9 @@ export default function Projects() {
                   {project.description}
                 </p>
               </div>
-            </motion.a>
-          ))}
+            </Card>
+            );
+          })}
         </div>
       </div>
     </section>
