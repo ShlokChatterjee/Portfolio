@@ -27,14 +27,14 @@ export default function Home() {
       <Projects />
 
       {/* 
-        Certifications section lists professional certificates in a vertical timeline.
-      */}
-      <Certifications />
-
-      {/* 
         Leadership & Experience section: leadership roles and extracurriculars.
       */}
       <Extras />
+
+      {/* 
+        Certifications section lists professional certificates in a vertical timeline.
+      */}
+      <Certifications />
 
       {/* 
         Contact section for outreach, concluding with a custom Footer.
