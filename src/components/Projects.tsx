@@ -23,22 +23,6 @@ const works: Project[] = [
   },
   {
     id: 2,
-    title: "Energy Optimizing System",
-    category: "Web Application • IoT • React • Python",
-    description: "A Hackathon build web application that optimizes energy consumption in buildings and houses using ESP32. I plan to use machine learning(once I learn it) to identify patterns of spikes in power usage to identify individual appliances and further improve the system.",
-    year: "2026",
-    link: "",
-  },
-  {
-    id: 3,
-    title: "Chrome Extention",
-    category: "Javascript • Google Extention",
-    description: "A chrome extention that blocks distracting websites and pop memes to make you laugh during focus mode.",
-    year: "2026",
-    link: "",
-  },
-  {
-    id: 4,
     title: "More Coming Soon...",
     category: "",
     description: "",

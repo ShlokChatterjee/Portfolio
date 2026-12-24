@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import ScrollRevealText from "./ScrollRevealText";
 
 export default function AboutMe() {
@@ -23,6 +26,36 @@ export default function AboutMe() {
         >
           {p4}
         </ScrollRevealText>
+
+        {/* Education sub-section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-20 md:mt-28"
+        >
+          <p className="text-sm font-mono uppercase tracking-[0.2em] text-white/40 mb-6">
+            Education
+          </p>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-3xl p-6 md:p-8 border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-2">
+                University of Prince Edward Island
+              </h3>
+              <p className="text-gray-300 font-medium text-lg leading-relaxed">
+                BSc &mdash; Computer Science &amp; Mathematics
+              </p>
+              <p className="text-white/50 text-sm font-light mt-2">
+                Charlottetown, PE, Canada
+              </p>
+            </div>
+            <div className="flex items-center gap-2 self-start md:self-center px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-semibold tracking-wide uppercase">
+              <span className="h-2 w-2 rounded-full bg-green-500" />
+              Current
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

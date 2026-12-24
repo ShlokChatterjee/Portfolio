@@ -25,7 +25,7 @@ export default function Extras() {
   };
 
   return (
-    <section id="eca" className="relative w-full bg-[#121212] py-24 md:py-32 px-6 flex justify-center z-30">
+    <section id="leadership" className="relative w-full bg-[#121212] py-24 md:py-32 px-6 flex justify-center z-30">
 
       {/* Easter Egg Keyframes inside a style tag */}
       <style dangerouslySetInnerHTML={{
@@ -58,11 +58,11 @@ export default function Extras() {
           className="flex flex-col items-center mb-16 md:mb-24 text-center"
         >
           <h2 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-400 tracking-tight mb-4">
-            Beyond the Code
+            Leadership &amp; Experience
           </h2>
           <div className="w-[60px] h-[2px] bg-white/20 mb-6 rounded-full" />
           <p className="text-white/60 text-lg md:text-xl italic font-light">
-            Where curiosity meets community.
+            Leading teams, building community.
           </p>
         </motion.div>
 
@@ -127,17 +127,17 @@ export default function Extras() {
             </p>
           </motion.div>
 
-          {/* Card 4: SMCS Volunteer */}
+          {/* Card 4: SMCS Society VP Events */}
           <motion.div variants={cardRightVariants} className="group relative flex flex-col rounded-2xl p-8 bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08] transition-all duration-500 overflow-hidden hover:scale-[1.02] hover:border-[#A78BFA]/40 hover:shadow-[0_0_24px_rgba(167,139,250,0.2)]">
             <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#A78BFA]" />
             <div className="mb-6 text-[#A78BFA]">
               <HeartHandshake size={48} className="transition-transform duration-500 group-hover:rotate-6" />
             </div>
             <h3 className="text-2xl font-semibold text-white tracking-tight mb-4">
-              Volunteer &mdash; SMCS Society Events
+              VP Events &mdash; SMCS Society
             </h3>
             <p className="text-white/60 font-light leading-relaxed">
-              Contributed to the organisation and execution of Science, Math, and Computer Science society events &mdash; fostering academic community on campus.
+              Lead the planning and execution of Science, Math, and Computer Science Society events &mdash; coordinating volunteers, logistics, and programming to build academic community on campus.
             </p>
           </motion.div>
 
