@@ -16,7 +16,6 @@ export default function AboutMe() {
           <Lanyard
             frontImage="/lanyard/card-front.webp"
             backImage="/lanyard/card-back.webp"
-            strapImage="/lanyard/lanyard.png"
           />
         </div>
 
