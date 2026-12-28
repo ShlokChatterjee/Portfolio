@@ -5,15 +5,51 @@
 @layer base {
   :root {
     --background: #121212;
+    /* Dusk gradient: deep navy at the top fading to burnt orange at the bottom */
+    --site-gradient: linear-gradient(
+      to bottom,
+      #0e1424 0%,
+      #161b30 30%,
+      #2b2338 55%,
+      #5e3430 78%,
+      #9a4a28 100%
+    );
     --foreground: #ffffff;
   }
 }
 
 body {
   background-color: var(--background);
+  background-image: var(--site-gradient);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
+}
+
+/* Opaque sections paint the same viewport-fixed gradient, so they still
+   cover the sticky hero but read as one continuous background. */
+.bg-site {
+  background-color: var(--background);
+  background-image: var(--site-gradient);
+  background-attachment: fixed;
+}
+
+/* Soft hand-off from the hero video into the page gradient: a strip of the
+   same fixed gradient sits just above the section and fades in, so the
+   video dissolves into the background instead of ending at a hard edge. */
+.fade-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 45vh;
+  background-image: var(--site-gradient);
+  background-attachment: fixed;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 55%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 55%, #000 100%);
+  pointer-events: none;
 }
 
 /* Custom Scrollbar for better aesthetics */

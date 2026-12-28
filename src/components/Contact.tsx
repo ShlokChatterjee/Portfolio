@@ -58,7 +58,7 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="relative w-full min-h-screen flex flex-col md:flex-row bg-[#121212] text-white z-30">
+      <section id="contact" className="relative w-full min-h-screen flex flex-col md:flex-row bg-site text-white z-30">
 
         {/* Left Panel: Contact Form */}
         <div className="flex-1 flex flex-col justify-center py-20 px-6 md:py-20 md:pl-20 md:pr-16 lg:pr-24">
@@ -141,7 +141,7 @@ export default function Contact() {
         </div>
 
         {/* Right Panel: Visual Card */}
-        <div className="flex-1 relative min-h-[50vh] md:min-h-screen bg-[#121212] md:rounded-l-[24px] overflow-hidden">
+        <div className="flex-1 relative min-h-[50vh] md:min-h-screen bg-site md:rounded-l-[24px] overflow-hidden">
           {/* Background Image */}
           <Image
             src="/contact-portrait.webp"
@@ -173,7 +173,7 @@ export default function Contact() {
       </section>
 
       {/* Minimal Footer */}
-      <footer className="w-full bg-[#121212] py-6 text-center text-white/30 text-[0.75rem] tracking-wide relative z-30 font-mono">
+      <footer className="w-full bg-site py-6 text-center text-white/30 text-[0.75rem] tracking-wide relative z-30 font-mono">
         <p>&copy; {new Date().getFullYear()} Shlok Chatterjee</p>
       </footer>
     </>
