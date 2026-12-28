@@ -35,6 +35,23 @@ body {
   background-attachment: fixed;
 }
 
+/* Soft hand-off from the hero video into the page gradient: a strip of the
+   same fixed gradient sits just above the section and fades in, so the
+   video dissolves into the background instead of ending at a hard edge. */
+.fade-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 45vh;
+  background-image: var(--site-gradient);
+  background-attachment: fixed;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 55%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 55%, #000 100%);
+  pointer-events: none;
+}
+
 /* Custom Scrollbar for better aesthetics */
 ::-webkit-scrollbar {
   width: 8px;

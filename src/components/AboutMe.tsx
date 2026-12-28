@@ -9,7 +9,7 @@ export default function AboutMe() {
   const p4 = "my two current obsessions: machine learning and web development. basically i want to understand how the smart stuff works and make it look good doing it.";
 
   return (
-    <section id="about" className="bg-site font-sans relative z-20">
+    <section id="about" className="bg-site fade-top font-sans relative z-20">
       <div className="grid grid-cols-1 md:grid-cols-2">
         {/* Lanyard: left half of the screen, stays in view while the text scrolls */}
         <div className="h-[520px] md:h-screen md:sticky md:top-0">
