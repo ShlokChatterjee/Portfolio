@@ -81,15 +81,11 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 h-full"
+          className="mb-12 md:mb-16 flex justify-center"
         >
-          <h2 className="text-5xl md:text-8xl font-medium tracking-tighter text-white">
-            Selected <br className="hidden md:block" /> Projects
+          <h2 className="text-5xl md:text-8xl font-medium tracking-tighter text-white text-center">
+            Projects
           </h2>
-          <p className="text-gray-400 max-w-sm text-lg md:text-xl font-light">
-            Some stuff I built to learn new things.
-            <br /> PS: I&apos;m a beginner but I don&apos;t plan on staying one.
-          </p>
         </motion.div>
 
         {/* Cards pin and stack on top of each other as the page scrolls. */}

@@ -194,15 +194,13 @@ export default function Certifications() {
       <div className="max-w-5xl mx-auto w-full">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
-          className="mb-16 md:mb-20"
+          className="mb-16 md:mb-20 text-center"
         >
-          <div className="pl-6 border-l-2 border-white/20">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white">Certifications</h2>
-          </div>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white">Certifications</h2>
         </motion.div>
 
         {/* Cards side by side; stacked on small screens */}
