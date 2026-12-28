@@ -49,8 +49,10 @@ const tileImage = ({ title, subtitle, tag, accent }: Entry): string => {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
-// Repeat the list so every one of the 5 columns gets a varied mix of tiles.
-const items: DriftWallItem[] = [...ENTRIES, ...ENTRIES.slice(3), ...ENTRIES.slice(0, 3)].map((e) => ({
+// 9 columns fill a full-width screen. Repeating the 7 entries 4 times gives each
+// column 4 different tiles (7 and 9 share no factor, so no column repeats).
+const COLUMNS = 9;
+const items: DriftWallItem[] = [...ENTRIES, ...ENTRIES, ...ENTRIES, ...ENTRIES].map((e) => ({
   image: tileImage(e),
   title: `${e.title} — ${e.subtitle}`,
   href: e.href,
@@ -58,8 +60,8 @@ const items: DriftWallItem[] = [...ENTRIES, ...ENTRIES.slice(3), ...ENTRIES.slic
 
 export default function Extras() {
   return (
-    <section id="leadership" className="relative w-full bg-site py-24 md:py-32 px-6 flex justify-center z-30">
-      <div className="max-w-6xl mx-auto w-full">
+    <section id="leadership" className="relative w-full bg-site pt-24 md:pt-32 pb-8 md:pb-12 flex flex-col items-center z-30">
+      <div className="max-w-6xl mx-auto w-full px-6">
         {/* Heading Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -76,35 +78,37 @@ export default function Extras() {
             Leading teams, building community.
           </p>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1 }}
-          style={{ height: 600 }}
-        >
-          <DriftWall
-            items={items}
-            columns={5}
-            tileWidth={200}
-            tileHeight={132}
-            gap={18}
-            tilt={16}
-            turn={-14}
-            perspective={1200}
-            depth={120}
-            speed={42}
-            direction="up"
-            variance={0.45}
-            parallax={0.6}
-            lift={64}
-            fade={0.6}
-            dim={0.55}
-            overlayColor="#0b0b0c"
-          />
-        </motion.div>
       </div>
+
+      {/* Full-bleed wall: spans the whole viewport width, outside the max-width container */}
+      <motion.div
+        className="w-full"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1 }}
+        style={{ height: 600 }}
+      >
+        <DriftWall
+          items={items}
+          columns={COLUMNS}
+          tileWidth={200}
+          tileHeight={132}
+          gap={18}
+          tilt={16}
+          turn={-14}
+          perspective={1200}
+          depth={120}
+          speed={42}
+          direction="up"
+          variance={0.45}
+          parallax={0.6}
+          lift={64}
+          fade={0.6}
+          dim={0.55}
+          overlayColor="#0b0b0c"
+        />
+      </motion.div>
     </section>
   );
 }

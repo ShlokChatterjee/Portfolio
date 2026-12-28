@@ -190,7 +190,7 @@ function FlipCard({ cert, index }: { cert: Certification; index: number }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative w-full bg-site py-24 md:py-32 px-6 flex justify-center z-30">
+    <section id="certifications" className="relative w-full bg-site pt-8 md:pt-12 pb-24 md:pb-32 px-6 flex justify-center z-30">
       <div className="max-w-5xl mx-auto w-full">
         {/* Section Heading */}
         <motion.div
