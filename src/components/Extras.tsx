@@ -58,7 +58,7 @@ const items: DriftWallItem[] = [...ENTRIES, ...ENTRIES.slice(3), ...ENTRIES.slic
 
 export default function Extras() {
   return (
-    <section id="leadership" className="relative w-full bg-[#121212] py-24 md:py-32 px-6 flex justify-center z-30">
+    <section id="leadership" className="relative w-full bg-site py-24 md:py-32 px-6 flex justify-center z-30">
       <div className="max-w-6xl mx-auto w-full">
         {/* Heading Section */}
         <motion.div

@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#121212] selection:bg-white/30 selection:text-white">
+    <main className="min-h-screen bg-site selection:bg-white/30 selection:text-white">
       <Navigation />
       {/* 
         ScrollyCanvas is a 500vh sticky container.
